@@ -88,6 +88,11 @@
   .card-metrics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.25rem; }
   .metric { font-family: var(--mono); font-size: 11px; color: var(--ink-light); background: var(--bg); padding: 4px 10px; border-radius: 4px; border: 0.5px solid var(--border); }
   .card-arrow { margin-top: 1.25rem; font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.06em; display: flex; align-items: center; gap: 6px; }
+  #research-project { padding-top: 1.75rem; scroll-margin-top: 56px; }
+  #research-project + #projects { padding-top: 2rem; }
+  .research-card .card-tag { align-self: flex-start; }
+  .research-card .card-title { font-size: clamp(22px, 3.6vw, 29px); }
+  .research-card .card-desc { max-width: 63ch; font-size: 16px; }
 
   /* EXPERIENCE */
   .exp-item { padding: 1.5rem 0; border-bottom: 0.5px solid var(--border); display: grid; grid-template-columns: 1fr 160px; gap: 1rem; }
@@ -138,6 +143,9 @@
 
   .detail-section { margin-bottom: 2.5rem; }
   .detail-section h2 { font-family: var(--serif); font-size: 22px; margin-bottom: 1rem; }
+  #detail-supercestide .detail-section { padding: 0; }
+  #detail-supercestide .detail-section p,
+  #detail-supercestide .detail-section li { font-size: 16px; }
   .detail-section p { font-size: 14px; color: var(--ink-mid); line-height: 1.8; margin-bottom: 0.75rem; }
   .detail-section ul { padding-left: 0; list-style: none; }
   .detail-section li { font-size: 14px; color: var(--ink-mid); line-height: 1.7; padding: 5px 0 5px 16px; position: relative; }
@@ -191,6 +199,9 @@
 
   @media (max-width: 600px) {
     nav { padding: 0 1rem; }
+    .nav-links { flex-wrap: wrap; justify-content: flex-end; gap: 0 clamp(.4rem, 2.1vw, 1rem); }
+    .nav-links a { font-size: 12px; }
+    .nav-logo { white-space: nowrap; }
     .page { padding: 0 1rem; }
     .project-grid { grid-template-columns: 1fr; }
     .exp-item { grid-template-columns: 1fr; }
@@ -226,6 +237,7 @@
 <nav id="main-nav">
   <a class="nav-logo" href="#" onclick="showHome()">Timmy NH</a>
   <ul class="nav-links" id="nav-home-links">
+    <li><a href="#research-project">Research</a></li>
     <li><a onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Projects</a></li>
     <li><a onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})">Experience</a></li>
     <li><a onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">Skills</a></li>
@@ -275,6 +287,16 @@
         <img src="timmy_portfolio_assets/headshot.jpg" alt="Portrait of Thien Timmy Nguyen Huu">
       </figure>
     </div>
+  </section>
+
+  <section id="research-project" aria-labelledby="research-project-heading">
+    <h2 id="research-project-heading" class="label">Research project</h2>
+    <a class="project-card featured research-card" onclick="showDetail('supercestide', event)" href="#supercestide">
+      <span class="card-tag tag-green">Ongoing · Vandsburger Lab, UC Berkeley</span>
+      <h3 class="card-title">SuperCESTide: How much reporter expression can MRI detect?</h3>
+      <p class="card-desc">An independent study of how reporter-expressing cell number and expression affect measurable CEST-MRI contrast. Plasmid cloning and AAV2-mediated delivery to HEK293T cells are complete. Fluorescence and MRI measurements are next.</p>
+      <span class="card-arrow">View research project</span>
+    </a>
   </section>
 
   <section id="projects">
@@ -563,6 +585,62 @@
   </div>
 </footer>
 </div>
+
+<!-- =================== SUPERCESTIDE RESEARCH DETAIL =================== -->
+<article class="detail-page" id="detail-supercestide" aria-labelledby="supercestide-title">
+<div class="detail-inner">
+  <button class="home-btn" onclick="showHome()">Back to Home</button>
+  <p class="detail-eyebrow">Independent research · Vandsburger Lab, UC Berkeley</p>
+  <h1 class="detail-title" id="supercestide-title">SuperCESTide reporter detectability by CEST-MRI</h1>
+  <p class="detail-lead">I built the reporter construct and completed delivery in cultured cells. The next phase is to measure expression and find out how much MRI contrast the reporter produces.</p>
+  <p class="detail-team-note">Ongoing · Imaging and analysis pending</p>
+
+  <section class="detail-section">
+    <h2>Research question</h2>
+    <p>How do the number of reporter-expressing cells and the level of expression influence whether SuperCESTide produces detectable CEST contrast?</p>
+  </section>
+
+  <section class="detail-section">
+    <h2>Background and significance</h2>
+    <p>SuperCESTide is a genetically encoded reporter for chemical exchange saturation transfer (CEST) MRI. Understanding its sensitivity matters when using imaging to evaluate gene delivery: a weak or absent signal may reflect limited detectability rather than absence of expression. This study focuses on controlled cell samples before drawing conclusions about imaging in tissue.</p>
+    <p><a href="https://pubmed.ncbi.nlm.nih.gov/41234010/" target="_blank" rel="noopener noreferrer">Related published research on SuperCESTide</a></p>
+  </section>
+
+  <section class="detail-section">
+    <h2>Experimental work completed</h2>
+    <ul>
+      <li>Cloned and prepared the SuperCESTide reporter plasmid.</li>
+      <li>Packaged the reporter construct into AAV2 and used the resulting vector to transduce HEK293T cells.</li>
+    </ul>
+    <p>Transduction is complete; the fraction of cells expressing the reporter has not yet been quantified.</p>
+  </section>
+
+  <section class="detail-section">
+    <h2>Experimental approach · planned</h2>
+    <ul>
+      <li><strong>Fluorescence imaging:</strong> Estimate the fraction of cells with detectable reporter-associated fluorescence after transduction. Assess fluorescence intensity separately from the fraction of positive cells.</li>
+      <li><strong>Cell-dilution phantoms:</strong> Compare CEST-MRI contrast across phantoms with different cell counts, using matched reporter-negative samples to establish background.</li>
+      <li><strong>Imaging analysis:</strong> Test whether contrast can be distinguished from background reproducibly, and estimate the minimum detectable cell count under the conditions tested.</li>
+    </ul>
+    <p><strong>No detection threshold has been measured or validated yet.</strong></p>
+  </section>
+
+  <section class="detail-section">
+    <h2>Images and documentation</h2>
+    <div class="figure-grid">
+      <figure class="project-figure">
+        <img src="timmy_portfolio_assets/supercestide-transformation-plate.jpg" alt="A gloved hand holding an agar plate with visible bacterial colonies" width="675" height="900">
+        <figcaption>Bacterial colonies on an agar plate after transformation during reporter-plasmid cloning.</figcaption>
+      </figure>
+      <figure class="project-figure">
+        <img src="timmy_portfolio_assets/supercestide-bacterial-culture.jpg" alt="Two foil-covered conical flasks on a lab bench" width="675" height="900">
+        <figcaption>Bacterial culture flasks from the plasmid preparation stage following transformation.</figcaption>
+      </figure>
+    </div>
+    <p>These photos document the cloning work. They do not show fluorescence expression, vector performance, or an MRI result.</p>
+  </section>
+</div>
+</article>
 
 <!-- =================== SPIROMETER DETAIL =================== -->
 <div class="detail-page" id="detail-spirometer">
@@ -1760,8 +1838,15 @@ Sample breath signature =
     document.querySelectorAll('.detail-page').forEach(p => p.classList.remove('active'));
     document.getElementById('nav-home-links').style.display = 'flex';
     document.getElementById('nav-back').style.display = 'none';
+    if (window.location.hash === '#supercestide') {
+      window.history.replaceState(null, '', '#research-project');
+      document.getElementById('research-project').scrollIntoView();
+      return;
+    }
     window.scrollTo(0, 0);
   }
+
+  if (window.location.hash === '#supercestide') showDetail('supercestide');
 </script>
 </body>
 </html>
