@@ -299,13 +299,24 @@
     </a>
   </section>
 
-  <section id="projects">
-    <p class="label">Featured projects</p>
+  <section id="projects" aria-labelledby="featured-projects-heading">
+    <h2 class="label" id="featured-projects-heading">Featured projects</h2>
     <div class="project-grid">
+      <a class="project-card featured" onclick="showDetail('capstone', event)" href="#">
+        <span class="card-tag tag-brown">UCSF/SFVA capstone · Biomedical sensing</span>
+        <h3 class="card-title">Regional Anesthesia Monitoring System</h3>
+        <p class="card-desc">An ongoing five-person capstone developing a noninvasive wrist system that combines PPG and temperature sensing to study physiological changes associated with brachial plexus nerve blocks.</p>
+        <div class="card-metrics">
+          <span class="metric">MAX30102 + thermal sensing</span>
+          <span class="metric">Custom KiCad hardware</span>
+          <span class="metric">Recorded cuff trials</span>
+        </div>
+        <p class="card-arrow">View project</p>
+      </a>
 
       <a class="project-card featured" onclick="showDetail('spirometer', event)" href="#">
         <span class="card-tag tag-green">Bioinstrumentation · Embedded</span>
-        <h2 class="card-title">Differential Pressure Spirometer</h2>
+        <h3 class="card-title">Differential-Pressure Spirometer</h3>
         <p class="card-desc">A working spirometer prototype that estimates FEV1 and FVC using a Venturi tube, a differential-pressure sensor, analog filtering, and Arduino/Python acquisition. Compared with a commercial reference in prototype tests; not clinically validated.</p>
         <div class="card-metrics">
           <span class="metric">349.8 Hz sensor BW</span>
@@ -313,110 +324,75 @@
           <span class="metric">LTspice signal chain</span>
           <span class="metric">FEV1 + FVC estimates</span>
         </div>
-        <p class="card-arrow">View project →</p>
-      </a>
-
-      <div class="project-card featured">
-        <span class="card-tag tag-green">Computational genome engineering · Python</span>
-        <h2 class="card-title">DMD CRISPR Guide-Design Pipelines</h2>
-        <p class="card-desc">Two computational projects for dystrophin research. The mouse workflow maps and compares the Dmd exon 44 region across references and reports preliminary candidates. The human DMD exon 45 workflow adds off-target review and junction-primer design. Neither was experimentally validated.</p>
-        <p class="card-arrow"><a href="https://github.com/thienngh/c2c12-dmd-exon44-guide-design" target="_blank" rel="noopener noreferrer" style="color: inherit;">Mouse workflow</a> · <a href="https://github.com/thienngh/hek293-dmd-exon45-guide-design" target="_blank" rel="noopener noreferrer" style="color: inherit;">Human workflow</a></p>
-      </div>
-
-      <a class="project-card featured" onclick="showDetail('capstone', event)" href="#">
-        <span class="card-tag tag-brown">UCSF/SFVA capstone · Biomedical sensing</span>
-        <h2 class="card-title">Regional Anesthesia Monitoring System</h2>
-        <p class="card-desc">A five-person capstone developing a noninvasive wrist system that combines PPG and temperature sensing to quantify physiological changes associated with brachial plexus nerve blocks.</p>
-        <div class="card-metrics">
-          <span class="metric">MAX30102 + thermal sensing</span>
-          <span class="metric">Custom KiCad hardware</span>
-          <span class="metric">Recorded cuff trials</span>
-        </div>
-        <p class="card-arrow">View project →</p>
+        <p class="card-arrow">View project</p>
       </a>
 
       <a class="project-card featured" onclick="showDetail('hyperspectral', event)" href="#">
         <span class="card-tag tag-green">Hyperspectral imaging · Signal analysis</span>
-        <h2 class="card-title">Hyperspectral Cuff-Response Study</h2>
+        <h3 class="card-title">Hyperspectral Cuff-Response Study</h3>
         <p class="card-desc">A 96-channel optical acquisition and analysis workflow for studying nailbed spectral changes during upper-arm cuff occlusion and release, with motion review and reference correction.</p>
         <div class="card-metrics">
           <span class="metric">4 volunteers · 14 acquisitions</span>
           <span class="metric">4,384 spatial points</span>
           <span class="metric">96 wavelengths</span>
         </div>
-        <p class="card-arrow">View project →</p>
+        <p class="card-arrow">View project</p>
       </a>
 
       <a class="project-card featured" onclick="showDetail('strokehub', event)" href="#">
         <span class="card-tag tag-brown">Sensor fusion · Rehabilitation engineering</span>
-        <h2 class="card-title">Post-Stroke Assessment and Analysis</h2>
-        <p class="card-desc">A 24-hour hackathon proof of concept that turns arm movement and grip into two interactive games, combining phone accelerometry, FSR sensing, camera-based validation, and machine learning for accessible motor-control feedback.</p>
+        <h3 class="card-title">Post-Stroke Assessment and Analysis</h3>
+        <p class="card-desc">A 24-hour hackathon prototype that turns arm movement and grip into two interactive games, using phone accelerometry, grip sensing, camera tracking, and machine learning for motor-control feedback.</p>
         <div class="card-metrics">
           <span class="metric">2 motion-controlled games</span>
           <span class="metric">~300–400 trials</span>
           <span class="metric">Random Forest pipeline</span>
         </div>
-        <p class="card-arrow">View project →</p>
+        <p class="card-arrow">View project</p>
       </a>
-
-      <a class="project-card featured" onclick="showDetail('ctdna', event)" href="#">
-        <span class="card-tag tag-brown">Microfluidics · Electrochemistry</span>
-        <h2 class="card-title">CNT Integrated Impedance Microfluidic Sensor for ctDNA</h2>
-        <p class="card-desc">Concept-stage liquid-biopsy design combining screen-printed CNT electrodes, AC impedance spectroscopy, and on-chip sample preparation. Performance figures are estimates, not validated measurements.</p>
-        <div class="card-metrics">
-          <span class="metric">~85–90% estimated processing efficiency</span>
-          <span class="metric">2× modeled SNR improvement</span>
-          <span class="metric">20–30% modeled impedance differentiation</span>
-        </div>
-        <p class="card-arrow">View project →</p>
-      </a>
-
     </div>
 
     <h2 class="project-subhead">Additional projects</h2>
     <div class="project-grid additional-grid">
+      <a class="project-card" href="https://github.com/thienngh/rt-pcr-primer-builder" target="_blank" rel="noopener noreferrer">
+        <span class="card-tag tag-gray">React · Molecular biology</span>
+        <h3 class="card-title">Primer Forge (RT-qPCR Primer Design)</h3>
+        <p class="card-desc">Browser-based tool that imports GenBank files and ranks primer pairs for RT-qPCR assays.</p>
+        <p class="card-arrow">View code</p>
+      </a>
+
+      <a class="project-card" onclick="showDetail('ctdna', event)" href="#">
+        <span class="card-tag tag-gray">Concept · Microfluidics</span>
+        <h3 class="card-title">CNT-Integrated Impedance Microfluidic Sensor for ctDNA</h3>
+        <p class="card-desc">Liquid-biopsy concept combining on-chip sample preparation with a carbon nanotube impedance readout for ctDNA.</p>
+        <p class="card-arrow">View project</p>
+      </a>
+
       <a class="project-card" onclick="showDetail('breathbiomics', event)" href="#">
         <span class="card-tag tag-gray">Embedded · VOC sensing</span>
-        <h2 class="card-title">BreathBiomics Gas-Sensor Array</h2>
-        <p class="card-desc">Arduino Uno-based breath-analysis prototype integrating MQ-series and SGP30 gas sensors with sensor-fusion logic to profile disease-associated volatile organic compound patterns in real time.</p>
-        <div class="card-metrics">
-          <span class="metric">Real-time VOC profiling</span>
-          <span class="metric">Sensor fusion</span>
-        </div>
-        <p class="card-arrow">View project →</p>
+        <h3 class="card-title">BreathBiomics Gas-Sensor Array</h3>
+        <p class="card-desc">Arduino prototype that records signals from multiple gas sensors to explore breath VOC patterns.</p>
+        <p class="card-arrow">View project</p>
       </a>
 
       <div class="project-card">
-        <span class="card-tag tag-gray">CNT · Multi-analyte</span>
-        <h2 class="card-title">6-Channel CNT Biosensor for Diabetes &amp; Cancer</h2>
-        <p class="card-desc">Multi-channel CNT-based biosensor concept for simultaneous detection of six molecular biomarkers linked to diabetes and cancer. Integrates microfabrication planning, circuit analysis, and translational biosensor framing.</p>
-        <div class="card-metrics">
-          <span class="metric">6 simultaneous analytes</span>
-          <span class="metric">Jadoo Technology review</span>
-        </div>
+        <span class="card-tag tag-gray">Concept · Multi-analyte CNT sensing</span>
+        <h3 class="card-title">6-Channel CNT Biosensor for Diabetes &amp; Cancer</h3>
+        <p class="card-desc">Concept design for a six-channel carbon nanotube sensor targeting biomarkers associated with diabetes and cancer.</p>
       </div>
 
-      <a class="project-card" href="https://github.com/thienngh/Analyzing-Translating-Transcribing-DNA-strand-beginner-" target="_blank">
-        <span class="card-tag tag-gray">Python · Computational biology</span>
-        <h2 class="card-title">DNA Transcription &amp; Translation Tool</h2>
-        <p class="card-desc">Introductory Python project that generates complementary DNA with Biopython, transcribes it to mRNA, and translates codons. A hemoglobin example illustrates a sequence difference associated with sickle cell disease; it is not a diagnostic tool.</p>
-        <div class="card-metrics">
-          <span class="metric">BioPython</span>
-          <span class="metric">Codon dictionaries</span>
-          <span class="metric">HbS logic</span>
-        </div>
-        <p class="card-arrow">View code →</p>
-      </a>
+      <div class="project-card">
+        <span class="card-tag tag-gray">Python · Computational genomics</span>
+        <h3 class="card-title">DMD CRISPR Guide-Design Pipelines</h3>
+        <p class="card-desc">Two DMD guide-design workflows for mouse and human references. Neither was experimentally validated.</p>
+        <p class="card-arrow"><a href="https://github.com/thienngh/c2c12-dmd-exon44-guide-design" target="_blank" rel="noopener noreferrer" style="color: inherit;">Mouse workflow</a> · <a href="https://github.com/thienngh/hek293-dmd-exon45-guide-design" target="_blank" rel="noopener noreferrer" style="color: inherit;">Human workflow</a></p>
+      </div>
 
-      <a class="project-card" href="https://github.com/thienngh/rt-pcr-primer-builder" target="_blank" rel="noopener noreferrer">
-        <span class="card-tag tag-gray">React · Molecular biology</span>
-        <h2 class="card-title">Primer Forge</h2>
-        <p class="card-desc">Local RT-qPCR primer-design assistant that imports GenBank plasmid files, reconstructs predicted spliced templates, and ranks short primer pairs using sequence and compatibility checks.</p>
-        <div class="card-metrics">
-          <span class="metric">GenBank import</span>
-          <span class="metric">Local browser workflow</span>
-        </div>
-        <p class="card-arrow">View code →</p>
+      <a class="project-card" href="https://github.com/thienngh/Analyzing-Translating-Transcribing-DNA-strand-beginner-" target="_blank" rel="noopener noreferrer">
+        <span class="card-tag tag-gray">Python · Computational biology</span>
+        <h3 class="card-title">DNA Transcription &amp; Translation Tool</h3>
+        <p class="card-desc">Introductory Biopython project demonstrating DNA complementing, transcription, and codon translation.</p>
+        <p class="card-arrow">View code</p>
       </a>
     </div>
   </section>
